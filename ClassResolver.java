@@ -4,6 +4,8 @@ import java.nio.file.Path;
 import java.util.*;
 
 public class ClassResolver {
+    private static final Set<Class<?>> EXCLUDED = Set.of(ClassResolver.class, UMLFormatter.class);
+
     public static List<Class<?>> fromClasspath() throws Exception {
         List<Class<?>> classes = new ArrayList<>();
         Enumeration<URL> roots = ClassResolver.class.getClassLoader().getResources("");
@@ -27,7 +29,7 @@ public class ClassResolver {
             } else if (isTopLevelClassFile(file)) {
                 String name = file.getName().substring(0, file.getName().length() - 6);
                 Class<?> clazz = Class.forName(pkg.isEmpty() ? name : pkg + "." + name);
-                out.add(clazz);
+                if (!EXCLUDED.contains(clazz)) out.add(clazz);
             }
         }
     }
