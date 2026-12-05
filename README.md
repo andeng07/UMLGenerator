@@ -6,8 +6,6 @@ A lightweight Java utility for printing UML-style class representations using re
 
 Copy `ClassResolver.java` and `UMLFormatter.java` into your project's source directory.
 
-Make sure the project is compiled and its output directory is included in the runtime classpath.
-
 ### Main
 
 To print all discovered classes:
